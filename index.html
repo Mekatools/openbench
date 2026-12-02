@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OPENBENCH — Unlimited Micro-Tools Without Paywalls</title>
+  <meta name="description" content="Free, unlimited, privacy-first browser micro-tools. Merge PDFs, hit exact KB photo sizes, scrub metadata, and draw transparent signatures locally with zero paywalls." />
+
+  <!-- Sunlit Swiss Typography: Space Grotesk + IBM Plex Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./css/styles.css" />
+
+  <!-- Exact Pinned CDN Libraries (Zero Build Tools Required) -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js" defer></script>
+  <script type="module" src="./js/main.js"></script>
+</head>
+<body>
+  <!-- Living Atmosphere: Subtle Drafted Tension Grid -->
+  <canvas id="tension-grid" aria-hidden="true"></canvas>
+
+  <!-- Global Drop Overlay (Drop Any File Anywhere) -->
+  <div id="global-drop-curtain" class="drop-curtain" aria-hidden="true">
+    <div class="drop-curtain-frame">
+      <span class="mono-tag">LOCAL WORKBENCH ROUTER</span>
+      <p>Drop your file anywhere to unlock the matching tool</p>
+    </div>
+  </div>
+
+  <!-- Top Architectural Ruler Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#top" class="brand" aria-label="OPENBENCH Home">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-name">OPENBENCH</span>
+      </a>
+
+      <div class="topbar-meta">
+        <span class="local-badge" title="All files stay inside your browser memory">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span>100% In-Browser · Zero Uploads</span>
+        </span>
+
+        <button type="button" id="receipt-toggle" class="receipt-trigger" aria-expanded="false" aria-controls="receipt-drawer">
+          <span class="mono-label">PAYWALLS DODGED</span>
+          <strong id="topbar-saved-count" class="tabular">0</strong>
+        </button>
+      </div>
+    </div>
+
+    <!-- Expandable Zero-Paywall Receipt -->
+    <aside id="receipt-drawer" class="receipt-drawer" hidden>
+      <div class="receipt-paper">
+        <div class="receipt-head">
+          <span class="mono-label">OPENBENCH · LOCAL WORKBENCH RECEIPT</span>
+          <button type="button" id="receipt-close" class="icon-btn" aria-label="Close receipt">Close</button>
+        </div>
+        <div class="receipt-rows">
+          <div class="receipt-row">
+            <span>Tasks Completed Locally</span>
+            <strong id="receipt-tasks" class="tabular">0</strong>
+          </div>
+          <div class="receipt-row">
+            <span>Data Kept Off Servers</span>
+            <strong id="receipt-bytes" class="tabular">0 KB</strong>
+          </div>
+          <div class="receipt-row">
+            <span>Estimated Fees Saved</span>
+            <strong id="receipt-money" class="tabular">₹0</strong>
+          </div>
+        </div>
+        <div class="receipt-foot">
+          <span class="mono-label">Stored only on your device</span>
+          <button type="button" id="receipt-reset" class="text-link">Reset Tally</button>
+        </div>
+      </div>
+    </aside>
+  </header>
+
+  <main id="top">
+    <!-- Asymmetric Swiss Workshop Hero -->
+    <section class="hero">
+      <div class="hero-grid">
+        <div class="hero-manifesto">
+          <div class="workshop-stamp">
+            <span class="mono-label">EDITION NO. 01</span>
+            <span class="mono-label">UNLIMITED ACCESS</span>
+          </div>
+
+          <h1 class="hero-title" data-reveal="lines">
+            <span class="line-mask"><span class="line-inner">Everyday tools</span></span>
+            <span class="line-mask"><span class="line-inner">rescued from</span></span>
+            <span class="line-mask"><span class="line-inner accent-ink">paywalls.</span></span>
+          </h1>
+
+          <p class="hero-sub">
+            No daily task limits. No forced sign-ups. No watermarks. Every PDF merge, exact-KB resize, metadata scrub, and signature runs silently inside your browser.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#workbench" class="btn-primary">
+              <span>Open Workbench</span>
+              <span aria-hidden="true">→</span>
+            </a>
+            <span class="mono-hint">Or drop a PDF / photo anywhere on this page</span>
+          </div>
+        </div>
+
+        <!-- Invented Feature 1: Mechanical Paywall Clasp + Smart Drop Router -->
+        <div class="hero-mechanism">
+          <div id="paywall-clasp" class="clasp-box" data-state="locked">
+            <div class="clasp-header">
+              <span class="mono-label">MECHANICAL CLASP · CLICK A FRUSTRATION</span>
+              <span id="clasp-status" class="clasp-badge">READY TO UNLOCK</span>
+            </div>
+
+            <div class="clasp-latch" aria-hidden="true">
+              <span class="latch-arm latch-left"></span>
+              <span class="latch-pin"></span>
+              <span class="latch-arm latch-right"></span>
+            </div>
+
+            <p class="clasp-prompt">Which annoying limit brought you here today?</p>
+
+            <div class="frustration-grid" role="group" aria-label="Select a limit to unlock">
+              <button type="button" class="frustration-chip" data-target-tool="pdf">
+                <span class="chip-strike">"Max 2 PDF merges/day"</span>
+                <span class="chip-unlock">Unlock PDF Desk →</span>
+              </button>
+              <button type="button" class="frustration-chip" data-target-tool="kb">
+                <span class="chip-strike">"Form requires under 50 KB"</span>
+                <span class="chip-unlock">Unlock Exact-KB Diet →</span>
+              </button>
+              <button type="button" class="frustration-chip" data-target-tool="exif">
+                <span class="chip-strike">"Photo leaks GPS location"</span>
+                <span class="chip-unlock">Unlock EXIF Scrubber →</span>
+              </button>
+              <button type="button" class="frustration-chip" data-target-tool="sign">
+                <span class="chip-strike">"Sign PDF costs $9/month"</span>
+                <span class="chip-unlock">Unlock Signature Pad →</span>
+              </button>
+            </div>
+
+            <label id="smart-dropzone" class="smart-dropzone" for="smart-router-input">
+              <input id="smart-router-input" type="file" accept="application/pdf,image/png,image/jpeg,image/webp" multiple hidden />
+              <span class="drop-title">Drop any PDF or Photo here</span>
+              <span class="drop-sub">Auto-routes to the matching unlocked drawer</span>
+            </label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Opposing Architectural Marquee -->
+    <section class="ribbon-band" aria-hidden="true">
+      <div class="marquee-row marquee-left">
+        <div class="marquee-track">
+          <span>ZERO PAYWALLS</span><span class="sep">✦</span>
+          <span>NO WATERMARKS</span><span class="sep">✦</span>
+          <span>RUNS OFFLINE IN BROWSER</span><span class="sep">✦</span>
+          <span>NO ACCOUNT NEEDED</span><span class="sep">✦</span>
+          <span>ZERO PAYWALLS</span><span class="sep">✦</span>
+          <span>NO WATERMARKS</span><span class="sep">✦</span>
+          <span>RUNS OFFLINE IN BROWSER</span><span class="sep">✦</span>
+          <span>NO ACCOUNT NEEDED</span><span class="sep">✦</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Horizontal Sliding Toolmaker's Workbench -->
+    <section id="workbench" class="workbench-section">
+      <div class="workbench-head">
+        <div>
+          <span class="mono-label">DRAFTING DRAWERS</span>
+          <h2>Select a drawer to work locally</h2>
+        </div>
+
+        <nav class="drawer-tabs" role="tablist" aria-label="Micro-tool drawers">
+          <button type="button" class="drawer-tab is-active" role="tab" aria-selected="true" aria-controls="panel-pdf" data-tool="pdf">
+            <span class="tab-code">A</span>
+            <span>PDF Merge &amp; Split</span>
+          </button>
+          <button type="button" class="drawer-tab" role="tab" aria-selected="false" aria-controls="panel-kb" data-tool="kb">
+            <span class="tab-code">B</span>
+            <span>Exact-KB Photo</span>
+          </button>
+          <button type="button" class="drawer-tab" role="tab" aria-selected="false" aria-controls="panel-exif" data-tool="exif">
+            <span class="tab-code">C</span>
+            <span>EXIF Scrubber</span>
+          </button>
+          <button type="button" class="drawer-tab" role="tab" aria-selected="false" aria-controls="panel-sign" data-tool="sign">
+            <span class="tab-code">D</span>
+            <span>Ink Signature</span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- Sliding Workbench Stage -->
+      <div class="workbench-viewport">
+        <div id="workbench-track" class="workbench-track">
+
+          <!-- DRAWER A: PDF Merge & Page Extractor -->
+          <article id="panel-pdf" class="tool-drawer is-active" role="tabpanel" data-tool="pdf">
+            <div class="drawer-shell">
+              <div class="drawer-info">
+                <div class="drawer-index">
+                  <span class="mono-label">DRAWER A</span>
+                  <span class="free-pill">Unlimited Pages</span>
+                </div>
+                <h3>PDF Merge &amp; Page Extractor</h3>
+                <p>Combine multiple PDFs in any order, or pull out specific pages (for example: <code>1-3, 5</code>) with zero server uploads and zero watermarks.</p>
+
+                <div class="spec-list">
+                  <div class="spec-item"><span>Processing</span><strong>100% Client Memory</strong></div>
+                  <div class="spec-item"><span>Daily Limit</span><strong>None</strong></div>
+                </div>
+              </div>
+
+              <div class="drawer-workarea">
+                <label class="file-well" for="pdf-file-input">
+                  <input id="pdf-file-input" type="file" accept="application/pdf" multiple hidden />
+                  <strong>Select or drop PDF files</strong>
+                  <span>Add 1 PDF to extract pages, or 2+ PDFs to merge</span>
+                </label>
+
+                <ul id="pdf-file-list" class="queued-list" aria-live="polite"></ul>
+
+                <div class="tool-controls">
+                  <div class="control-group">
+                    <label for="pdf-mode" class="mono-label">MODE</label>
+                    <select id="pdf-mode" class="swiss-input">
+                      <option value="merge">Merge all PDFs in order</option>
+                      <option value="extract">Extract pages from first PDF</option>
+                    </select>
+                  </div>
+                  <div id="pdf-range-wrap" class="control-group" hidden>
+                    <label for="pdf-pages" class="mono-label">PAGES (E.G. 1-2, 4)</label>
+                    <input id="pdf-pages" type="text" class="swiss-input" placeholder="1-2, 4" />
+                  </div>
+                </div>
+
+                <div class="action-bar">
+                  <button type="button" id="pdf-run-btn" class="btn-primary" disabled>Build Clean PDF</button>
+                  <button type="button" id="pdf-clear-btn" class="btn-ghost" hidden>Clear Queue</button>
+                </div>
+
+                <div id="pdf-result" class="result-card" hidden></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- DRAWER B: Exact-KB Image Diet -->
+          <article id="panel-kb" class="tool-drawer" role="tabpanel" data-tool="kb">
+            <div class="drawer-shell">
+              <div class="drawer-info">
+                <div class="drawer-index">
+                  <span class="mono-label">DRAWER B</span>
+                  <span class="free-pill">Form &amp; Exam Ready</span>
+                </div>
+                <h3>Exact-KB Photo Compressor</h3>
+                <p>Built for strict upload portals (govt forms, visas, resumes). Set your exact ceiling in KB and automatically optimize dimensions and quality to fit safely underneath it.</p>
+
+                <div class="spec-list">
+                  <div class="spec-item"><span>Formats</span><strong>JPG · PNG · WebP</strong></div>
+                  <div class="spec-item"><span>Precision</span><strong>Binary-Search Fit</strong></div>
+                </div>
+              </div>
+
+              <div class="drawer-workarea">
+                <label class="file-well" for="kb-file-input">
+                  <input id="kb-file-input" type="file" accept="image/png,image/jpeg,image/webp" hidden />
+                  <strong>Select or drop an image</strong>
+                  <span id="kb-file-meta">Supports JPG, PNG, and WebP</span>
+                </label>
+
+                <div class="tool-controls">
+                  <div class="control-group">
+                    <span class="mono-label">QUICK TARGET PRESETS</span>
+                    <div class="preset-row">
+                      <button type="button" class="preset-btn" data-kb="20">20 KB</button>
+                      <button type="button" class="preset-btn is-selected" data-kb="50">50 KB</button>
+                      <button type="button" class="preset-btn" data-kb="100">100 KB</button>
+                      <button type="button" class="preset-btn" data-kb="200">200 KB</button>
+                    </div>
+                  </div>
+                  <div class="control-group">
+                    <label for="kb-target-input" class="mono-label">EXACT MAX SIZE (KB)</label>
+                    <input id="kb-target-input" type="number" min="5" max="5000" value="50" class="swiss-input tabular" />
+                  </div>
+                </div>
+
+                <div class="action-bar">
+                  <button type="button" id="kb-run-btn" class="btn-primary" disabled>Compress to Target KB</button>
+                </div>
+
+                <div id="kb-result" class="result-card" hidden></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- DRAWER C: EXIF & Metadata Scrubber -->
+          <article id="panel-exif" class="tool-drawer" role="tabpanel" data-tool="exif">
+            <div class="drawer-shell">
+              <div class="drawer-info">
+                <div class="drawer-index">
+                  <span class="mono-label">DRAWER C</span>
+                  <span class="free-pill">Privacy Shield</span>
+                </div>
+                <h3>EXIF &amp; GPS Scrubber</h3>
+                <p>Smartphone photos quietly embed your exact GPS coordinates, device model, and timestamps. Re-render clean pixel-only copies before posting anywhere online.</p>
+
+                <div class="spec-list">
+                  <div class="spec-item"><span>Stripped</span><strong>GPS · Camera · Dates</strong></div>
+                  <div class="spec-item"><span>Batch Mode</span><strong>Multiple Photos</strong></div>
+                </div>
+              </div>
+
+              <div class="drawer-workarea">
+                <label class="file-well" for="exif-file-input">
+                  <input id="exif-file-input" type="file" accept="image/jpeg,image/png,image/webp" multiple hidden />
+                  <strong>Select or drop photos to clean</strong>
+                  <span id="exif-file-meta">Select one or multiple photos at once</span>
+                </label>
+
+                <div class="tool-controls">
+                  <div class="control-group">
+                    <label for="exif-format" class="mono-label">CLEAN OUTPUT FORMAT</label>
+                    <select id="exif-format" class="swiss-input">
+                      <option value="image/jpeg">Clean JPEG (92% Quality)</option>
+                      <option value="image/png">Clean Lossless PNG</option>
+                      <option value="image/webp">Clean WebP</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="action-bar">
+                  <button type="button" id="exif-run-btn" class="btn-primary" disabled>Scrub All Metadata</button>
+                </div>
+
+                <div id="exif-result" class="result-card" hidden></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- DRAWER D: Transparent Ink Signature Pad -->
+          <article id="panel-sign" class="tool-drawer" role="tabpanel" data-tool="sign">
+            <div class="drawer-shell">
+              <div class="drawer-info">
+                <div class="drawer-index">
+                  <span class="mono-label">DRAWER D</span>
+                  <span class="free-pill">Transparent PNG</span>
+                </div>
+                <h3>Ink Signature &amp; Stamp Pad</h3>
+                <p>Draw your signature smoothly with mouse, trackpad, or touch. Auto-crops empty margins and exports a crisp transparent PNG ready for any document.</p>
+
+                <div class="spec-list">
+                  <div class="spec-item"><span>Background</span><strong>100% Transparent</strong></div>
+                  <div class="spec-item"><span>Auto-Trim</span><strong>Tight Bounding Box</strong></div>
+                </div>
+              </div>
+
+              <div class="drawer-workarea">
+                <div class="signature-board">
+                  <canvas id="sign-canvas" width="680" height="240" aria-label="Draw your signature here"></canvas>
+                  <span class="sign-guide">Sign cleanly above the baseline</span>
+                </div>
+
+                <div class="tool-controls">
+                  <div class="control-group">
+                    <span class="mono-label">INK COLOR</span>
+                    <div class="swatch-row">
+                      <button type="button" class="ink-swatch is-selected" data-color="#1B1B19" aria-label="Graphite Ink" style="--swatch:#1B1B19"></button>
+                      <button type="button" class="ink-swatch" data-color="#143D8D" aria-label="Archival Blue Ink" style="--swatch:#143D8D"></button>
+                      <button type="button" class="ink-swatch" data-color="#E84A27" aria-label="Vermilion Stamp Ink" style="--swatch:#E84A27"></button>
+                    </div>
+                  </div>
+                  <div class="control-group">
+                    <label for="sign-weight" class="mono-label">NIB WEIGHT</label>
+                    <input id="sign-weight" type="range" min="1.5" max="6" step="0.5" value="3" class="swiss-range" />
+                  </div>
+                </div>
+
+                <div class="action-bar">
+                  <button type="button" id="sign-export-btn" class="btn-primary">Export Transparent PNG</button>
+                  <button type="button" id="sign-clear-btn" class="btn-ghost">Clear Pad</button>
+                </div>
+
+                <div id="sign-result" class="result-card" hidden></div>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Honest Closing Manifesto -->
+    <section class="closing-band">
+      <div class="closing-inner">
+        <span class="mono-label">THE WORKSHOP PROMISE</span>
+        <h2>Your files never touch a stranger’s server.</h2>
+        <p>Every calculation happens inside your own browser tab. Disconnect your Wi-Fi after loading this page and every tool in OPENBENCH still works cleanly.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span class="brand-name">OPENBENCH</span>
+      <span class="mono-label">BUILT FOR HUMANS TIRED OF PAYWALLS · CLIENT-SIDE ARCHITECTURE</span>
+    </div>
+  </footer>
+</body>
+</html>
